@@ -196,7 +196,7 @@ applyPixelRatio();
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=0.95;
+renderer.toneMappingExposure=0.9;
 if('outputColorSpace' in renderer&&THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace;
 
 var scene=new THREE.Scene();
@@ -269,21 +269,21 @@ function shell(r,mat,thetaLen){
 }
 
 /* ---------- cahaya ---------- */
-scene.add(new THREE.HemisphereLight(0x9fd8ff,0x0a2e1c,0.55));
-var key=new THREE.DirectionalLight(0xffffff,2.5);
+scene.add(new THREE.HemisphereLight(0x9fd8ff,0x0a2e1c,0.35));
+var key=new THREE.DirectionalLight(0xffffff,1.6);
 key.position.set(9,15,7); key.castShadow=true;
 key.shadow.mapSize.set(1024,1024);
 key.shadow.camera.left=-14;key.shadow.camera.right=14;key.shadow.camera.top=14;key.shadow.camera.bottom=-14;
 key.shadow.camera.near=2;key.shadow.camera.far=45;key.shadow.bias=-0.0004;
 scene.add(key); scene.add(key.target);
-var rim=new THREE.DirectionalLight(0x2bff96,1.5); rim.position.set(-8,6,-11); scene.add(rim);
+var rim=new THREE.DirectionalLight(0x2bff96,0.8); rim.position.set(-8,6,-11); scene.add(rim);
 var fill=new THREE.DirectionalLight(0x7fb8ff,0.55); fill.position.set(-7,4,9); scene.add(fill);
 
 /* ---------- arena stadion futuristik ---------- */
 var ARENA_R=27;
 (function buildArena(){
   var floor=M(new THREE.CircleGeometry(ARENA_R+7,72),
-    new THREE.MeshStandardMaterial({color:0x04120c,metalness:0.65,roughness:0.42,envMapIntensity:0.75}));
+    new THREE.MeshStandardMaterial({color:0x020a06,metalness:0.4,roughness:0.6,envMapIntensity:0.25}));
   floor.rotation.x=-Math.PI/2; floor.castShadow=false; scene.add(floor);
 
   var polar=new THREE.PolarGridHelper(ARENA_R,16,9,72,0x2bff96,0x0f6b41);
@@ -293,7 +293,7 @@ var ARENA_R=27;
 
   [5,11,17,23].forEach(function(r,i){
     var ring=M(new THREE.TorusGeometry(r,0.035,8,110),
-      new THREE.MeshStandardMaterial({color:0x06331e,emissive:0x1fe884,emissiveIntensity:i===3?1.7:0.95,roughness:0.5}));
+      new THREE.MeshStandardMaterial({color:0x06331e,emissive:0x1fe884,emissiveIntensity:i===3?0.9:0.5,roughness:0.5}));
     ring.rotation.x=Math.PI/2; ring.position.y=0.03; ring.castShadow=false; scene.add(ring);
   });
   var center=M(new THREE.CircleGeometry(2.3,48),
@@ -1627,7 +1627,7 @@ function setupComposer(){
     if(THREE.EffectComposer&&THREE.RenderPass&&THREE.UnrealBloomPass){
       composer=new THREE.EffectComposer(renderer);
       composer.addPass(new THREE.RenderPass(scene,camera));
-      bloomPass=new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth,window.innerHeight),0.38,0.32,0.88);
+      bloomPass=new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth,window.innerHeight),0.3,0.3,0.88);
       composer.addPass(bloomPass);
       if(THREE.OutputPass) composer.addPass(new THREE.OutputPass());
     }
